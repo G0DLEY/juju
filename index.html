@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#101925" />
+    <title>APEX RUN — Arcade Racing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main id="game-shell">
+      <div id="game-container" aria-label="3D racing game"></div>
+
+      <header class="topbar">
+        <a class="brand" href="#" aria-label="Apex Run home"><span class="brand-mark">A</span><span>APEX<span class="brand-light">RUN</span></span></a>
+        <div class="race-tag"><span class="live-dot"></span> CIRCUIT SERIES <span class="tag-divider">/</span> COASTAL GP</div>
+        <button id="restart-button" class="restart-button" type="button" aria-label="Restart race"><span aria-hidden="true">↻</span> RESTART</button>
+      </header>
+
+      <section class="race-hud" aria-label="Race information">
+        <div class="hud-card race-status">
+          <div class="eyebrow">RACE PROGRESS</div>
+          <div class="lap-value"><span id="lap-number">01</span><span class="lap-slash">/</span><span id="lap-total">03</span></div>
+          <div class="hud-caption">LAP</div>
+          <div class="lap-track"><span id="lap-progress"></span></div>
+        </div>
+        <div class="hud-card position-card">
+          <div class="eyebrow">POSITION</div>
+          <div class="position-value"><span id="position-number">1</span><span class="position-suffix">ST</span></div>
+          <div class="hud-caption">OF <span id="field-size">04</span> DRIVERS</div>
+        </div>
+      </section>
+
+      <section class="speed-panel" aria-label="Speedometer">
+        <div class="speed-ring">
+          <div class="speed-reading"><span id="speed-number">000</span><span class="speed-unit">KM/H</span></div>
+          <div class="speed-ticks" aria-hidden="true"></div>
+        </div>
+        <div class="gear-readout"><span class="eyebrow">GEAR</span><span id="gear-number">1</span></div>
+      </section>
+
+      <div class="timer-panel"><span class="timer-icon">◷</span><span id="race-timer">00:00.0</span></div>
+
+      <aside class="controls-hint">
+        <span class="eyebrow">CONTROLS</span>
+        <div class="key-row"><kbd>W</kbd><kbd>↑</kbd><span>ACCELERATE</span></div>
+        <div class="key-row"><kbd>S</kbd><kbd>↓</kbd><span>BRAKE / REVERSE</span></div>
+        <div class="key-row"><kbd>A</kbd><kbd>D</kbd><span>STEER</span></div>
+        <div class="key-row"><kbd>SPACE</kbd><span>HANDBRAKE</span></div>
+      </aside>
+
+      <div id="countdown" class="countdown" aria-live="polite">
+        <span class="countdown-kicker">GET READY</span>
+        <span id="countdown-value">3</span>
+        <span class="countdown-subtitle">THE GRID IS YOURS</span>
+      </div>
+      <div id="race-message" class="race-message" aria-live="polite"></div>
+      <div id="loading-message" class="loading-message">PREPARING THE GRID<span class="loading-dots">...</span></div>
+
+      <footer class="bottom-bar">
+        <span>◈ &nbsp; COASTLINE INTERNATIONAL</span>
+        <span class="footer-center">ARCADE CLASS <i></i> 3 LAPS</span>
+        <span>BEST LINE WINS</span>
+      </footer>
+    </main>
+    <script type="module" src="game.js"></script>
+  </body>
+</html>

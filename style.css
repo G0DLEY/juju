@@ -1,0 +1,107 @@
+/* ===== Reset: removes default browser spacing ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Page: colorful background, game in the center ===== */
+body {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2, #f093fb);
+}
+
+/* ===== Game card ===== */
+.game-container {
+  width: 100%;
+  max-width: 400px;
+  padding: 24px;
+  text-align: center;
+  background: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+}
+
+h1 {
+  color: #4a2c8f;
+  margin-bottom: 10px;
+}
+
+.status {
+  font-size: 1.25rem;
+  font-weight: bold;
+  color: #444444;
+  margin-bottom: 18px;
+}
+
+/* ===== Board: 3 equal columns and 3 equal rows ===== */
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(3, 1fr);
+  gap: 10px;
+  aspect-ratio: 1;          /* keeps the board square */
+  margin-bottom: 20px;
+}
+
+/* ===== Cells ===== */
+.cell {
+  min-width: 0;
+  min-height: 0;
+  font-family: inherit;
+  font-size: clamp(2.5rem, 14vw, 4rem);  /* scales with screen size */
+  font-weight: bold;
+  background: #f1eefc;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+/* Hover only on cells that can still be clicked */
+.cell:hover:enabled {
+  background: #ddd4fa;
+  transform: scale(1.05);
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+}
+
+/* Different colors for X and O */
+.cell.x {
+  color: #e63972;
+}
+
+.cell.o {
+  color: #1e90ff;
+}
+
+/* The three winning cells */
+.cell.winner {
+  background: #ffe066;
+  transform: scale(1.05);
+}
+
+/* ===== Restart button ===== */
+.restart-button {
+  padding: 12px 28px;
+  font-size: 1rem;
+  font-weight: bold;
+  color: #ffffff;
+  background: #6c4bd1;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s;
+}
+
+.restart-button:hover {
+  background: #4a2c8f;
+  transform: translateY(-2px);
+}
